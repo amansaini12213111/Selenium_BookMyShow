@@ -10,10 +10,8 @@ public class MoviesPage {
     WebDriver driver;
 
     // Locators
-    By sectionBarLinks = By.cssSelector(".section-bar a");
+
     By allMovieCards = By.className("movie-card");
-    By recommendedSection = By.id("recommended");
-    By upcomingSection = By.id("upcoming");
     By movieNames = By.className("movie-name");
     By topRatedRibbons = By.className("ribbon");
 
@@ -49,5 +47,22 @@ public class MoviesPage {
 
     public boolean hasTopRatedRibbon() {
         return driver.findElement(topRatedRibbons).isDisplayed();
+    }
+    public void printAllMoviesAndLanguages() {
+        // Find all movie cards on the page
+        List<WebElement> cards = driver.findElements(allMovieCards);
+
+        System.out.println("--- PRINTING ALL MOVIES AND LANGUAGES ---");
+        System.out.println("Total Movies Found: " + cards.size());
+
+        // Loop through each card to extract data
+        for (WebElement card : cards) {
+            // Find name and language within the scope of the current card
+            String name = card.findElement(By.className("movie-name")).getText();
+            String lang = card.findElement(By.className("movie-lang")).getText();
+
+            System.out.println("Movie: " + name + " | Language: " + lang);
+        }
+        System.out.println("------------------------------------------");
     }
 }

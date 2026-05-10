@@ -39,6 +39,7 @@ public class AuthenticationTest extends BaseClass {
         loginPage.registerUser("Aman","aman@test.com", "Secure@123");
         String msg = loginPage.getStatusMessage();
         Assert.assertTrue(msg.toLowerCase().contains("successful"), "Registration failed!");
+        System.out.println("Successful Registration Message : "+msg);
     }
 
 
@@ -48,6 +49,7 @@ public class AuthenticationTest extends BaseClass {
         loginPage.loginUser("unknown@user.com", "WrongPass");
         String msg = loginPage.getStatusMessage();
         Assert.assertTrue(msg.toLowerCase().contains("not found"), "Error message not displayed correctly!");
+        System.out.println("Login Error Message : "+msg);
     }
 
     @Test(priority = 4)
@@ -62,6 +64,7 @@ public class AuthenticationTest extends BaseClass {
         loginPage.loginUser("aman@test.com", "Secure@123");
         String msg = loginPage.getStatusMessage();
         Assert.assertTrue(msg.toLowerCase().contains("successful"), "Login Not Correct!");
+        System.out.println("Successful Login Message: "+msg);
 
     }
 }

@@ -21,7 +21,8 @@ public class HomePageTest extends BaseClass {
     @Test(priority = 1)
     public void testPageTitleAndLogo() {
         // Verify Title is correct and Logo is visible
-        Assert.assertTrue(homePage.getPageTitle().contains("BMS"), "TC16: Title mismatch!");
+        Assert.assertTrue(homePage.getPageTitle().contains("BMS"), "Title mismatch!");
+        System.out.println("Home Page Title: "+homePage.getPageTitle());
         Assert.assertTrue(homePage.isLogoDisplayed(), " Logo not visible!");
     }
 

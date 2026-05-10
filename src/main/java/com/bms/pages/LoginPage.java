@@ -25,7 +25,7 @@ public class LoginPage {
     // Actions
     public boolean isRegisterTabVisible() { return driver.findElement(registerTab).isDisplayed(); }
 
-    public boolean isLoginFormDisplayed() { return driver.findElement(loginForm).isDisplayed(); }
+//    public boolean isLoginFormDisplayed() { return driver.findElement(loginForm).isDisplayed(); }
 
     public void registerUser(String name,String email, String pass) {
         driver.findElement(registerTab).click();

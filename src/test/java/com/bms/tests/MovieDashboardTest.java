@@ -27,6 +27,7 @@ public class MovieDashboardTest extends BaseClass {
         // Verify that all 3 sections combined show at least 12 movies (4 each)
         int count = moviesPage.getTotalMovieCount();
         Assert.assertTrue(count >= 12, "Total movie count is less than expected!");
+        moviesPage.printAllMoviesAndLanguages();
     }
 
     @Test(priority = 2)

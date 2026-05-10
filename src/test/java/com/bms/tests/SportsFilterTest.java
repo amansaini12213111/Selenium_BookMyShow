@@ -57,9 +57,7 @@ public class SportsFilterTest extends BaseClass {
     public void testClearAllFilters() throws InterruptedException {
         //Verify 'Clear All' resets the count back to 20
         sportsPage.searchFor("Marathon");
-        Thread.sleep(2000);
         sportsPage.clickClearAll();
-        Thread.sleep(2000);
 
         int resetCount = sportsPage.getCount();
         Assert.assertEquals(resetCount, 20, "Clear All button failed to reset the event list!");
